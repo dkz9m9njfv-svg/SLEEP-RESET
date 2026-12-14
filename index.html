@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#17191c">
+    <title>SLEEP RESET</title>
+</head>
+<body>
+    <div class="app">
+    <header><div><div class="brand">SLEEP RESET.</div><div class="tag">YOUR DAILY RHYTHM PROJECT</div></div><div class="tag" id="todayLabel"></div></header>
+    <div class="layout">
+    <main>
+    <section class="panel hero">
+    <div class="hero-top"><div><div class="eyebrow">TODAY'S TARGET WAKE-UP</div><h1 id="targetTime">10:00</h1><div class="sub" id="phaseText">RESET IN PROGRESS</div></div><div class="pill" id="dayPill">DAY 01</div></div>
+    <div class="metrics">
+    <div class="metric"><label>BEDTIME</label><strong id="bedMetric">—</strong></div>
+    <div class="metric"><label>WAKE-UP</label><strong id="wakeMetric">—</strong></div>
+    <div class="metric"><label>SLEEP</label><strong id="durationMetric">—</strong></div>
+    </div>
+    </section>
+    <section class="panel">
+    <div class="section-head"><h2>DAILY MISSIONS</h2><div class="count" id="taskCount">0 / 6</div></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="tasks" id="taskList"></div>
+    <p class="note">完璧より継続。できなかった項目があっても、翌日また再開すればOK。</p>
+    </section>
+    <section class="panel">
+    <div class="section-head"><h2>SLEEP LOG</h2><span class="tag">DAILY RECORD</span></div>
+    <div class="form-grid">
+    <div class="field"><label for="logDate">記録日</label><input type="date" id="logDate"></div>
+    <div class="field"><label for="bedtime">寝た時刻</label><input type="time" id="bedtime"></div>
+    <div class="field"><label for="waketime">起きた時刻</label><input type="time" id="waketime"></div>
+    <div class="field"><label for="mood">朝の調子</label><select id="mood"><option value="">選択してください</option><option>1 - かなり悪い</option><option>2 - 悪い</option><option>3 - 普通</option><option>4 - 良い</option><option>5 - とても良い</option></select></div>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="memo">メモ</label><textarea id="memo" placeholder="寝つき・夜の活動・日中の眠気など"></textarea></div>
+    <div class="actions"><button class="btn" id="saveLog">記録を保存</button><button class="btn secondary" id="clearToday">今日の入力をクリア</button></div>
+    <p class="note">睡眠時間は就寝・起床時刻から自動計算。日付をまたぐ睡眠にも対応。</p>
+    </section>
+    </main>
+    <aside>
+    <section class="panel">
+    <div class="section-head"><h2>WAKE-UP PLAN</h2><span class="tag">STEP BY STEP</span></div>
+    <div class="phase-list" id="phaseList"></div>
+    <p class="note">各段階は目安。睡眠時間が不足しているときは前倒しせず、十分な睡眠を優先してください。</p>
+    </section>
+    <section class="panel">
+    <div class="section-head"><h2>RECENT HISTORY</h2><span class="tag">LAST 7 DAYS</span></div>
+    <div class="history" id="history"></div>
+    <p class="note">記録はこのブラウザ内に保存されます。別端末とは自動同期されません。</p>
+    </section>
+    <section class="panel">
+    <h2>RESET RULES</h2>
+    <div class="note" style="line-height:1.9;color:#c2c8c8">
+    ・起床後はカーテンを開け、屋外の光を浴びる。<br>
+    ・朝食と日中の活動時間をなるべく一定に。<br>
+    ・夜は終了予告→終了の二段階で切り替える。<br>
+    ・眠れないときはベッドで粘らず、暗めの場所で静かに過ごす。<br>
+    ・徹夜や極端な睡眠制限でリセットしない。
+    </div>
+    </section>
+    </aside>
+    </div>
+    <footer>SLEEP RESET / CONSISTENCY OVER PERFECTION</footer>
+    </div>
+    <div class="toast" id="toast">保存しました</div>
+    <script src="script.js"></script>
+</body>
+</html>
